@@ -21,7 +21,7 @@ class MainActivity : ComponentActivity() {
             IELTSStudyTrackerTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     Greeting(
-                        name = "Android",
+                        name = "Android project for Ielts Tracker",
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
