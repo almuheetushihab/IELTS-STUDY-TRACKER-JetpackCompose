@@ -1,22 +1,21 @@
 package com.shihab.studytracker.ui.studylog
 
-import android.app.Application
-import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.shihab.studytracker.data.AppDatabase
 import com.shihab.studytracker.data.StudyLog
 import com.shihab.studytracker.data.StudyLogRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.LocalDate
+import javax.inject.Inject
 
-class StudyLogViewModel(application: Application) : AndroidViewModel(application) {
-
-    private val repository = StudyLogRepository(
-        AppDatabase.getInstance(application).studyLogDao()
-    )
+@HiltViewModel
+class StudyLogViewModel @Inject constructor(
+    private val repository: StudyLogRepository
+) : ViewModel() {
 
     val logs: StateFlow<List<StudyLog>> = repository.logs.stateIn(
         scope = viewModelScope,

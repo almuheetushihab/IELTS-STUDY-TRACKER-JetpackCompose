@@ -25,7 +25,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.shihab.studytracker.data.StudyLog
 import java.time.LocalDate
 
@@ -35,7 +35,7 @@ private val skills = listOf("Listening", "Reading", "Writing", "Speaking")
 @Composable
 fun StudyLogScreen(
     modifier: Modifier = Modifier,
-    viewModel: StudyLogViewModel = viewModel()
+    viewModel: StudyLogViewModel = hiltViewModel()
 ) {
     val logs by viewModel.logs.collectAsState()
 
